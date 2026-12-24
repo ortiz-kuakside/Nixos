@@ -89,8 +89,13 @@
     group = "media";
     profileDir = "/var/lib/qbittorrent";
     webuiPort = 8080;
-
-    serverConfig.BitTorrent.Session.DefaultSavePath = "/Library/torrents";
+    serverConfig = {
+      BitTorrent.Session.DefaultSavePath = "/Library/torrents";
+      Preferences.WebUI = {
+        Username = "admin";
+        Password_PBKDF2 = "@ByteArray(ia3okgZJVSTgcWpvap/ppw==:Ts3DA5rIt5J4oYCGsQahvF5VCJVqeBX9VnIIQK5O+VwEnME/K9RJGzp+5r6weSr8gzCriek6X+Z9laBAUQ365A==)";
+      };
+    };
   };
 
   systemd.services.qbittorrent.serviceConfig.UMask = "0002";
