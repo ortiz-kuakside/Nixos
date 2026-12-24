@@ -10,6 +10,8 @@
       ./hardware-configuration.nix
     ];
 
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -89,52 +91,6 @@
   #install packages
   nixpkgs.config.allowUnfree = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users."kike" = {
-    isNormalUser = true;
-    description = "kike";
-    extraGroups = [ "networkmanager" "wheel" "podman" ];
-    packages = with pkgs; [
-    #  thunderbird
-      jellyfin-desktop
-      obsidian
-      dbeaver-bin
-      spotify
-      bitwarden-desktop
-      feishin
-      spotify 
-      yacreader
-      gnome-mahjongg
-      handbrake
-      rclone
-      meslo-lgs-nf
-      zsh-powerlevel10k
-      yt-dlp
-    ];
-  };
-
-  # uso zsh 
-  users.users.kike.shell = pkgs.zsh; 
-
-  # enable zsh and oh my zsh
-  programs = {
-    zsh = {
-      enable = true;
-      autosuggestions.enable = true;
-      zsh-autoenv.enable = true;
-      syntaxHighlighting.enable = true;
-      ohMyZsh = {
-         enable = true;
-         theme = "powerlevel10k/powerlevel10k";
-         custom = "$HOME/.oh-my-zsh/custom";
-         plugins = [
-           "git"
-           "history"
-         ];
-      };
-   };
-  };
-
   # Install firefox.
   programs.firefox.enable = true;
 
@@ -176,26 +132,9 @@
 
   # List services that you want to enable:
   # podman 
-  virtualisation.podman = {
-    enable = true;
-    dockerCompat = true; # Creates a symlink from docker to podman
-    defaultNetwork.settings.dns_enabled = true; # Required for containers under podman-compose to be able to talk to each other.
-   };
 
- # Set graphDriverName to btrfs
-  virtualisation.containers.storage.settings = {
-    storage = {
-      driver = "overlay";
-      graphroot = "/var/lib/containers/storage";
-      runroot = "/run/containers/storage";
-    };
-  };
- 
   # Allow non-root containers to access lower port numbers
   boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 80;
-
-  # Enable lingering so containers persist after ssh exit
-  users.users.kike.linger = true;
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
@@ -212,6 +151,6 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
 }
