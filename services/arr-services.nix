@@ -19,13 +19,12 @@
   };
 
   systemd.tmpfiles.rules = [
-    "d /srv/media 2775 root media - -"
-    "d /srv/media/torrents 2775 qbittorrent media - -"
-    "d /srv/media/music 2775 lidarr media - -"
-    "d /srv/media/tv 2775 sonarr media - -"
-    "d /srv/media/movies 2775 radarr media - -"
-    "d /srv/app/Jellyfin/config 2755 jellyfin media - -"
-    "d /srv/app/Jellifin/cache  2775 jellyfin media - -"
+    "d /Library/Media 2775 root media - -"
+    "d /Library/torrents 2775 qbittorrent media - -"
+    "d /Library/Media/Musica 2775 lidarr media - -"
+    "d /Library/Media/Peliculas 2775 radarr media - -"
+    "d /Library/Media/Series 2775 sonarr media - -"
+    "d /Library/app/Jellifin/cache  2775 jellyfin media - -"
   ];
 
   # ---------------------------------------------------------
@@ -49,8 +48,7 @@
     user = "jellyfin";
     group = "media";
     forceEncodingConfig = false;
-    configDir = "/srv/app/Jellyfin/config";
-    cacheDir = "/srv/app/Jellyfin/cache";
+    cacheDir = "/Library/app/Jellifin/cache";
   };
 
   services.lidarr = {
@@ -85,16 +83,15 @@
   networking.firewall.allowedTCPPorts = [ 8080 6881 ];
   networking.firewall.allowedUDPPorts = [ 6881 ];
 
-  systemd.services.qbittorrent = {
-    description = "qBittorrent-nox daemon";
-    after = [ "network.target" ];
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      User = "qbittorrent";
-      Group = "media";
-      UMask = "0002";
-      ExecStart = "${pkgs.qbittorrent-nox}/bin/qbittorrent-nox --webui-port=8080 --profile=/var/lib/qbittorrent";
-      Restart = "on-failure";
-    };
+  services.qbittorrent = {
+    enable = true;
+    user = "qbittorrent";
+    group = "media";
+    profileDir = "/var/lib/qbittorrent";
+    webuiPort = 8080;
+
+    serverConfig.BitTorrent.Session.DefaultSavePath = "/Library/torrents";
   };
+
+  systemd.services.qbittorrent.serviceConfig.UMask = "0002";
 }

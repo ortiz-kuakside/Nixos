@@ -1,1 +1,1 @@
-sudo cp /home/kike/Projects/Nixos/* /etc/nixos/
+sudo cp -r  /home/kike/Projects/Nixos/* /etc/nixos/
