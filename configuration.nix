@@ -62,7 +62,7 @@
     layout = "es";
     variant = "";
   };
-  
+
   # Configure console keymap
   console.keyMap = "es";
 
@@ -109,17 +109,18 @@
      shotwell
      git
      zed-editor
-     podman 
+     podman
      podman-compose
-     slirp4netns 
+     slirp4netns
      fuse-overlayfs
      openvpn3
      htop
-     vivaldi 
+     vivaldi
      networkmanager
      networkmanagerapplet
      wireguard-tools
      wireguard-ui
+     nixd
    ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -131,7 +132,6 @@
   # };
 
   # List services that you want to enable:
-  # podman 
 
   # Allow non-root containers to access lower port numbers
   boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 80;

@@ -6,7 +6,7 @@
     description = "kike";
     shell = pkgs.zsh;
     linger = true;
-    extraGroups = [ "networkmanager" "wheel" "podman" ];
+    extraGroups = [ "networkmanager" "wheel" "podman" "media"];
     hashedPassword = "$y$j9T$u2aEzKbBjSllY4nysQH5g0$O9wpP6fNfqtK1JB6qtzFURuYBvVICvtGEDPUvBCse32";
     packages = with pkgs; [
     #  thunderbird
@@ -16,7 +16,7 @@
       spotify
       bitwarden-desktop
       feishin
-      spotify 
+      spotify
       yacreader
       gnome-mahjongg
       handbrake

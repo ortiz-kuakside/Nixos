@@ -24,6 +24,8 @@
     "d /srv/media/music 2775 lidarr media - -"
     "d /srv/media/tv 2775 sonarr media - -"
     "d /srv/media/movies 2775 radarr media - -"
+    "d /srv/app/Jellyfin/config 2755 root media - -"
+    "d /srv/app/Jellifin/cache  2775 root media - -"
   ];
 
   # ---------------------------------------------------------
@@ -47,6 +49,9 @@
     user = "jellyfin";
     group = "media";
     forceEncodingConfig = false;
+    configDir = "/srv/app/Jellyfin/config";
+    cacheDir = "/srv/app/Jellyfin/cache";
+    dataDir =  "/srv/media";
   };
 
   services.lidarr = {

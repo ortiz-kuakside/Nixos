@@ -11,10 +11,8 @@
       # NOTE: Change this to aarch64-linux if you are on ARM
       system = "x86_64-linux";
       modules = [ ./configuration.nix
-                  ./users/podman.nix
                   ./users/kike.nix
-                  ./podman/jellyfin.nix      
-                  ./podman/qbt.nix
+                  ./services/arr-services.nix
       ];
     };
   };
